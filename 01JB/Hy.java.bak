@@ -1,0 +1,19 @@
+//DAY 12
+class Test01 {
+	public static void main(String[] args) 
+	{
+		//10
+		10;
+		//int a=10;
+		//System.out.println(a);
+
+		//a=20;
+		//System.out.println(a);
+		//int b;
+		//b=10;
+		//System.out.println(b);
+
+
+		
+	}
+}

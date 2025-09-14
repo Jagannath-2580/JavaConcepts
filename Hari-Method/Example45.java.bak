@@ -1,0 +1,15 @@
+class Example45 {
+			Example(int p) {
+				System.out.println("Hi");
+			}
+			void display(){
+				System.out.println("Hello");
+			}
+		}
+		class Test {
+			public static void main(String[] args){
+				Example e1 = new Example();					
+				e1.display();									
+			}												
+		}											
+								

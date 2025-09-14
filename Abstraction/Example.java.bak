@@ -1,0 +1,9 @@
+abstract class Example
+{
+	static void m1(){
+		System.out.println("EX: m1");
+	}
+	static void m2(){
+		System.out.println("EX: m2");
+	}
+}

@@ -1,0 +1,36 @@
+class Bank
+{
+	private long accNum;
+	private String accHName;
+	private double accBal;
+
+	public void setAccNum(long AccNum){
+		this.accNum=accNum;
+	}
+
+	public long getAccNum(){
+		return this.accNum;
+	}
+    public void setAccHName(String AccHName){
+		this.accNum=accHName;
+	}
+
+	public String getAccNum(){
+		return this.accNum;
+	}
+
+	public void setAccBal(double AccBal){
+		this.accBal=accBal;
+	}
+
+	public double getAccBal(){
+		return this.accBal;
+	}
+
+	public void display(){
+		System.out.pritntln(accNum);
+		System.out.pritntln(accHName);
+		System.out.pritntln(accBal);
+	}
+}
+

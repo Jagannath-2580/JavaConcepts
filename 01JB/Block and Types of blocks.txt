@@ -1,0 +1,356 @@
+Block and Types of blocks
+===================
+1. A nameless block, just { } placed inside a class or inside a method is called block.
+	For example:
+		class Example {
+			{
+
+			}
+
+			void m1() {
+				{
+
+				}
+			}
+		}
+
+2. We have three types of blocks in Java
+	1. Static block or Static initializer Block		(SB)
+	2. Non-static block or Instance Initializer Block	(IIB)
+	3. Local block
+
+3. About static block
+======================
+    1. A class level block that has only static keyword in its declaration 
+       is called static block.
+
+    2. It is used for initializing static fields and also used for executing 
+       some logic only once at the time of class loading into JVM.
+
+    	For example:
+		class Example {					>javac Example.java
+			static {				>java Exampe
+				System.out.println("SB");		SB		>java Example
+			}						main	
+
+			public static void main(String[] args) {
+				System.out.println("main");
+			}
+		}
+	
+    3. Why static block is nameless?
+	- for stop calling by programmer, and to execute its logic only once
+
+   4. Inside a static block we can place all statements those are allowed 
+       inside a static method except return; return value; and 
+       throw statement without try/catch. 
+       
+       Inside static block  we can place Sopln(-), local variable, 
+       if, else, switch, loop, method calls, object creation, etc...
+
+   5. The variable declared inside a static block are not static variables, 
+      they are local to static block those variables are not accessible 
+      from outside of SB.
+
+	   For example:
+	       class Test27_SB_TC5_1{
+			static {
+				System.out.println("SB");
+
+				int a = 10;
+				System.out.println(a);
+
+				String s1 = new String("abc");
+				System.out.println(s1);
+			}
+			public static void main(String[] args) {
+				System.out.println("\nmain");
+				System.out.println(a);
+				System.out.println(s1);
+			}
+		}
+   6. Basically SB is used for initializing SV. The value we stored in SV from SB
+       is available with SV even after SB execution is completed.
+	    For example:
+		class Test27_SB_TC7{
+			static int a;
+			static {
+				System.out.println("SB");
+				      a = 50;
+			}
+			public static void main(String[] args) {
+				System.out.println("main");
+				System.out.println("  a: "+a);
+			}
+		}
+
+  7. If there is VS in SB, the value is not stored and read from SV
+      to store and read value from SV, we must use class name to access SV
+
+	For example: 
+		class Example{
+			static int a;
+			static {
+				System.out.println("SB");
+				int a = 50;
+				      a = 60;		      
+				Example.a = 70;
+			}
+			public static void main(String[] args) {
+				System.out.println("main");
+				System.out.println("a: "+a);
+			}
+		}
+
+  8. Inside a class we can define multiple static blocks. All SBs are 
+      executed automatically by JVM in the order they have defined in 
+      the class from top to bottom.
+
+      	For example:
+		class Example {
+			static {
+				System.out.println("SB1");
+			}
+
+			static {
+				System.out.println("SB2");
+			}
+
+			public statatic void main(String[] args) {
+				System.out.println("main");
+			}
+
+			static {
+				System.out.println("SB3");
+			}
+		}
+
+	9. When we define multiple SBs, at compilation time compiler mergers 
+	   all SBs into single SB for imporving performance. This SB is placed 
+	   at end of the class. The compiled code of above class is looks like below
+
+	    //Example.class	
+	    class Example extends java.lang.Object {
+	          Example(final Example this) {
+			super();
+		  }
+
+		  public static void main(java.lang.String[] args) {
+			java.lang.System.out.println("main");
+		  }
+
+		  static {
+			{
+				java.lang.System.out.println("SB1");
+			}
+
+			{
+				java.lang.System.out.println("SB2");
+			}
+
+			{
+				java.lang.System.out.println("SB3");
+			}
+		  }
+            }
+
+	10. We create multiple SBs for modularity means for developing each static field
+	       initialization logic separately.
+	
+	     For example:
+		class Example {
+			static int a ;
+			static int b ;
+
+			static{ //static field a intialization logic
+				a = 10;
+			}
+
+			static { //static field b intialization logic
+				b = 20;
+			}
+
+			public static void main(String[] args) {
+				System.out.println(a);
+				System.out.println(b);
+			}
+		}
+
+	11. We can not create a SB inside another SB, it leads to CE
+             the keyword static is allowed only to the members created in class scope
+
+	      For example
+      		class Example  {
+			static {
+				static {
+
+				}
+			}
+		}
+
+4. About Non-static block/Instance Initilizer block
+====================================
+	1. A nameless block just { } placed in class scope out side of all methods and constructors
+	    is called non-static block.
+	    	class Example {
+			{ 
+                              ----- logic
+			}
+		}
+
+	2. A NSB is used for initializing NSVs and also used for executing some logic
+	    common to all constructors of this class at time of object creation.
+
+		For example
+			class Example {
+				
+				{													public static void main(String[] args) {
+					System.out.println("NSB");								System.out.println("main");
+				}														
+																		Example e1;		//not object
+				Example() {												
+					System.out.println("NPC");								e1 = new Example();	//it is object
+				}																//non-static members are 	
+																				//executed here
+				Example(int a) {
+					System.out.println("IPC");								Example e2 = 	
+				}															new Example(5);
+				
+				Example(String s) {										Example e3 = 
+					System.out.println("SPC");									new Example("HK");
+				}
+																	}//main close
+																}//class close
+
+	3. In place of NSB, we can also use NSM to place logic common to all constructors
+	    but the problems with NSM are
+		1. because it has name, we can call it after object creation also
+		2. there is a chance we may forgot to call this method in new constructors 
+
+		to solve above two problems, not to call explicitly and to execute atomatically, NSB is given.
+
+
+	4. Between Constructor and NSB, when we create object, after NSVs memory allocated, control
+	    first goes to constructor, this parameter memory is created with current object reference, then
+	    control goes to NSB. After NSB execution is completed cotrol returns to constructor to execute
+	    its logic.
+
+	5. How can control goes to NSB, when it does not have name to call?
+		- The control will not go out of constructor, at compilation time compiler will moves
+		all NSVs assignment and all NSBs into every constructor between super() and constructor logic
+		as shown in the below code
+
+		//Example.java						//Example.class	                      
+		class Example {					class Example extends java.lang.Object{                     
+			int   x   = 10;					 	int x;
+			{								int y;
+				Sopln("NSB");			 	
+			}								Example(final Example this) {
+										             super();
+			int    y   = 20;					 	     this.x = 10;
+											     { Sopln("NSB");	}
+			Example() {					 	     this.y = 20;
+				Sopln("NPC");					     Sopln("NPC");	
+			}								}
+											
+			Example(int i) {				 	Example(final Example this, int i)
+				Sopln("IPC");					    super();
+			}								    this.x = 10;
+		}								            {Sopln("NSB"); }                              
+											    this.y = 20;
+											    Sopln("IPC");	
+											}
+										}	
+
+
+	6. NSB is used for initializing NSVs and executing some logic common to all constructors 
+		  when a new object is created.
+
+	    - Develop a program to count number of objects created from a class.
+		//Example.java
+		class Example {
+		     
+			private static int count;
+			{
+				count++;
+			}
+			Example() {
+				//count++;
+				System.out.println("object is created by using NPC");
+			}
+
+			Example(int i) {
+				//count++;
+				System.out.println("object is created by using IPC");
+			}
+
+			Example(String s) {
+				//count++;
+				System.out.println("object is created by using SPC");
+			}
+
+			Example(double d) {
+
+				System.out.println("object is created by using DPC");
+			}
+
+			public static int getCount(){
+				return count;
+			}
+
+		}
+
+		class Test {
+			public static void main(String[] args) {
+				System.out.println("Number of objects created: "+ Example.getCount());
+				
+				Example e1 = new Example();
+				Example e2 = new Example();
+				Example e3 = new Example();
+				Example e4 = new Example(10.5);
+
+				System.out.println("Number of objects created: "+ Example.getCount());
+
+			}
+		}
+
+	7. Inside a class we can create multiple NSBs. When a new object is created all NSBs are executed
+	    in the order they have defined in the class from top to buttom, before this invoked constructor logic 
+	    is executed.
+			//Example.java									//Test.java
+			class Example {								class Test {
+				{											public static void main(String[] args) {
+					System.out.println("NSB1");						Example e1 = new Example();
+				}
+
+				Example() {										Example e2 = new Example(5);
+					System.out.println("NPC");
+				}											}
+														}
+				{
+					System.out.println("NSB2");				O/P
+				}										NSB1			NB1
+														NSB2			NSB2
+				Example(int i) {							NPC				IPC
+					System.out.println("IPC");				
+				}
+			}
+
+	8. can we create a NSB inside a another NSB?
+	    - can we nest NSB?
+		Noooooooooooooooo, NSB is belongs to a class scope
+		The 	NSB created inside another NSB is not NSB, it is LB
+		class Example {
+
+			{
+				{
+
+				}
+			}
+
+			Example() {
+				{
+
+				}
+			}
+		}

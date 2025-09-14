@@ -1,0 +1,16 @@
+class NsbBlock1 
+{
+	int x=10;
+	{
+		System.out.println("NSB");
+	}
+
+	int y=20;
+	NsbBlock1(){
+		System.out.println("NPC");
+	}
+
+	NsbBlock1(int i){
+		System.out.println("IPC");
+	}
+}

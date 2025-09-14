@@ -1,0 +1,48 @@
+class Test24_SMSVInitVS_TC5 {
+	static int a;
+	static int b;
+	static void m1(){
+		a = 10;  b = 20;
+	}
+	static void m2(int x , int y){
+		a = x;
+		b = y;
+	}
+	static void m3(int a , int b){
+		a = a;
+		b = b;
+	}
+	static void m4(int a , int b){
+		Test24_SMSVInitVS_TC5.a = a;
+		Test24_SMSVInitVS_TC5.b = b;
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public static void main(String[] args) {
+		System.out.println(a+"..."+b);	           // 0 0	
+			
+		m1();
+		System.out.println(a+"..."+b);	           //10 20	
+
+		m2(30, 40);
+		System.out.println(a+"..."+b);	           //30 40
+
+		m3(50, 60);
+		System.out.println(a+"..."+b);		       //30 40
+
+		m4(70, 80);
+		System.out.println(a+"..."+b);	           //70 80	
+
+    }
+}
